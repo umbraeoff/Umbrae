@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Umbrae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--text:#c4c4c4;--dim:#5a5a5a;--line:#262626;--glow:rgba(210,200,185,.16);--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{color:var(--text);font-family:var(--serif);font-weight:300;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100dvh;padding:calc(2.5rem + env(safe-area-inset-top,0px)) 1.5rem calc(3rem + env(safe-area-inset-bottom,0px));text-align:center;overflow-x:hidden;position:relative}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#000 100%)}
+main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2rem;width:100%;margin:auto 0}
+.fade{opacity:0;transform:translateY(8px);animation:rise 2.2s ease forwards}
+.d1{animation-delay:.3s}.d2{animation-delay:1.2s}.d3{animation-delay:2.1s}.d4{animation-delay:3s}
+@keyframes rise{to{opacity:1;transform:none}}
+.brand{letter-spacing:.7em;font-size:.8rem;color:var(--dim);margin-right:-.7em}
+h1{font-weight:300;font-size:clamp(1.3rem,5vw,1.9rem);letter-spacing:.06em;margin:0;line-height:1.35}
+.eclipse{position:relative;width:min(70vw,260px);aspect-ratio:1;flex:none}
+.corona{position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(circle,transparent 38%,var(--glow) 46%,transparent 68%);animation:pulse 7s ease-in-out infinite}
+.eclipse svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.track{fill:none;stroke:var(--line);stroke-width:1}
+.prog{fill:none;stroke:var(--text);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:565.5;stroke-dashoffset:565.5;transition:stroke-dashoffset 2.4s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 4px rgba(220,210,190,.5))}
+.disc{position:absolute;inset:9%;border-radius:50%;background:#000;box-shadow:0 0 40px 6px rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num{font-size:clamp(2.8rem,14vw,4.4rem);line-height:1;letter-spacing:.04em}
+.of{font-size:.8rem;letter-spacing:.35em;color:var(--dim);margin-top:.5rem}
+@keyframes pulse{50%{opacity:.55;transform:scale(1.04)}}
+.msgbox{width:min(88vw,520px);display:flex;flex-direction:column;gap:.8rem;align-items:center}
+.cap{font-size:.75rem;letter-spacing:.5em;text-indent:.5em;color:var(--dim)}
+.words{width:100%;max-height:13.5rem;overflow-y:auto;padding:.4rem .6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(.95rem,3.6vw,1.15rem);line-height:1.9;letter-spacing:.03em;text-align:center}
+.w{transition:color 1s}
+.w.lock{color:#262626;letter-spacing:.05em}
+.w.mine{color:#fff;text-shadow:0 0 14px rgba(230,220,200,.7);border-bottom:1px solid var(--dim);animation:mine 2.4s ease-in-out infinite}
+@keyframes mine{50%{text-shadow:0 0 26px rgba(255,240,210,.95)}}
+.panel{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.panel p{margin:0;font-size:1.15rem;letter-spacing:.05em}
+input{font:inherit;font-size:1.3rem;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);padding:.5rem .2rem;width:min(78vw,300px);text-align:center;border-radius:0;transition:border-color .6s}
+input:focus{outline:0;border-bottom-color:var(--text)}
+button,a.door{font:inherit;font-size:.9rem;letter-spacing:.45em;text-indent:.45em;color:var(--text);background:transparent;border:1px solid var(--line);padding:.8rem 2rem;cursor:pointer;transition:all .6s;border-radius:0;text-decoration:none;display:inline-block}
+button:hover,button:focus-visible,a.door:hover{border-color:var(--text);box-shadow:0 0 18px rgba(220,210,190,.18);outline:0}
+button:disabled{opacity:.35;cursor:default}
+.big{color:#fff;border-color:var(--text);box-shadow:0 0 24px rgba(220,210,190,.3)}
+.link{border:0;padding:.3rem;letter-spacing:.15em;text-indent:.15em;font-size:.85rem;color:var(--dim)}
+.link:hover{box-shadow:none;color:var(--text)}
+.code{font-size:clamp(1.3rem,6vw,2rem);letter-spacing:.2em;text-indent:.2em;padding:.7rem 1.4rem;border:1px solid var(--line);text-shadow:0 0 18px rgba(220,210,190,.45);cursor:pointer;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{border-color:#444}}
+.note{color:var(--dim);font-size:.95rem;max-width:34ch;line-height:1.6;margin:0}
+.tease{color:var(--dim);font-size:1rem;letter-spacing:.06em;margin:0;max-width:30ch;line-height:1.6}
+.hint{color:#050505;font-size:.95rem;margin:1rem 0 0}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}.corona,.code,.w.mine{animation:none}.prog{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  <div class="brand fade d1">UMBRAE</div>
+  <h1 class="fade d2 reg-only" id="title">Something is waiting in the dark.</h1>
+
+  <div class="eclipse fade d3 reg-only" role="img" aria-label="Number of voices so far">
+    <div class="corona"></div>
+    <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="90"/></svg>
+    <div class="disc"><div class="num" id="n">–</div><div class="of">VOICES</div></div>
+  </div>
+  <p class="tease fade d3 reg-only" id="tease"></p>
+
+  <div class="panel hidden" id="answers-head">
+    <div class="cap" id="sig">SIGNAL 1</div>
+    <h1 id="sigtitle">The dark is listening.</h1>
+  </div>
+
+  <!-- STEP 1: ENTER -->
+  <div class="panel fade d4" id="s-enter">
+    <button id="enter" class="big" type="button">ENTER</button>
+    <button id="have" class="link" type="button">I ALREADY HAVE A CODE</button>
+    <div class="panel hidden" id="recover">
+      <input id="codein" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Your code">
+      <button id="codego" type="button">CONTINUE</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: REGISTER -->
+  <div class="panel hidden" id="s-register">
+    <p>Give the dark one word.</p>
+    <input id="word" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Enter any word">
+    <button id="go" type="button">REGISTER</button>
+    <p class="note" style="font-size:.8rem">Your word is stored. Do not write anything personal.</p>
+  </div>
+
+  <!-- STEP 3: START -->
+  <div class="panel hidden" id="s-start">
+    <p id="vn">Your voice is counted.</p>
+    <div class="code" id="code" role="button" tabindex="0" aria-label="Show or hide your code"></div>
+    <p class="note">Screenshot your code. Tap it to show or hide it. It stays on this device.</p>
+    <button id="start" class="big" type="button">START</button>
+    <div class="panel hidden" id="play">
+      <p class="note">The first signal is on its way. If nothing downloaded:</p>
+      <a class="door" id="door" href="#" rel="noopener noreferrer">DOWNLOAD THE FIRST SIGNAL</a>
+      <p class="note" style="margin-top:.6rem">When you have the answer:</p>
+      <input id="gans" maxlength="80" autocomplete="off" spellcheck="false" aria-label="Answer">
+      <button id="ggo" type="button">SPEAK</button>
+      <a class="door hidden" id="dl" href="#" rel="noopener noreferrer">DOWNLOAD</a>
+    </div>
+    <button id="share" class="link" type="button">SHARE THE DARK</button>
+  </div>
+
+  <p class="note" id="msg" aria-live="polite"></p>
+  <p class="hint">Light is not enough.</p>
+</main>
+
+<script>
+// ===== CONFIGURE =====
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_KEY = "YOUR-ANON-PUBLIC-KEY";
+// =====================
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CONFIGURED = !(SUPABASE_URL.includes("YOUR-PROJECT") || SUPABASE_KEY.includes("YOUR-ANON"));
+const H = {apikey:SUPABASE_KEY, "Content-Type":"application/json"};
+if (SUPABASE_KEY.startsWith("eyJ")) H.Authorization = "Bearer " + SUPABASE_KEY;   // legacy keys only
+
+const store = {
+  get(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const forget = () => ["umbrae_code","umbrae_n","umbrae_pos","umbrae_started","umbrae_sig","umbrae_url"].forEach(k => store.del(k));
+function device(){
+  let d = store.get("umbrae_dev");
+  if(!d){ d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)+Date.now()+"xxxxxxxx").replace(/-/g,""); store.set("umbrae_dev", d); }
+  return d;
+}
+async function rpc(name, body){
+  const r = await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name, {method:"POST", headers:H, body:JSON.stringify(body||{})});
+  const text = await r.text();
+  if(!r.ok){ const e = new Error(text.slice(0,160)); e.status = r.status; throw e; }
+  return text ? JSON.parse(text) : null;
+}
+const say = t => { $("msg").textContent = t || ""; };
+const isUrl = u => /^https?:\/\//.test(u || "");
+function startDownload(url){
+  try{ const a=document.createElement("a"); a.href=url; a.rel="noopener"; a.download=""; a.style.display="none"; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+}
+const show = id => $(id).classList.remove("hidden");
+const hide = id => $(id).classList.add("hidden");
+
+let myN = +store.get("umbrae_n") || 0, shown = 0;
+const myCode = () => store.get("umbrae_code");
+let sig = +store.get("umbrae_sig") || 1;
+function setSig(n){ sig = n; store.set("umbrae_sig", String(n)); $("sig").textContent = "SIGNAL " + n; }
+function setMode(registered){
+  document.querySelectorAll(".reg-only").forEach(el => el.classList.toggle("hidden", registered));
+  $("answers-head").classList.toggle("hidden", !registered);
+}
+
+// ---------- counter ----------
+function setCount(n){
+  $("tease").textContent = n === 1 ? "1 voice has entered." : n + " voices have entered.";
+  if(reduce){ $("n").textContent = n; shown = n; return; }
+  const from = shown, t0 = performance.now();
+  (function step(t){
+    const p = Math.min(1, (t - t0) / 1800);
+    $("n").textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - p, 3)));
+    if(p < 1) requestAnimationFrame(step); else shown = n;
+  })(t0);
+}
+async function refresh(){
+  if(!CONFIGURED){ $("n").textContent = "–"; $("tease").textContent = "Setup missing."; return; }
+  try{ const s = await rpc("chapter_status"); setCount(Number(s.n)); }catch(e){ $("n").textContent = "–"; }
+}
+
+// ---------- your code ----------
+function maskCode(hideIt){
+  const c = $("code").dataset.c || "";
+  $("code").textContent = hideIt ? c.replace(/[A-Z0-9]/g, "\u2022") : c;
+  $("code").dataset.hidden = hideIt ? "1" : "0";
+}
+$("code").onclick = () => maskCode($("code").dataset.hidden !== "1");
+$("code").onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("code").click(); } };
+function showStart(c, n, fresh){
+  hide("s-enter"); hide("s-register"); show("s-start"); setMode(true); setSig(sig);
+  $("code").dataset.c = c; maskCode(!fresh);
+  $("vn").textContent = n ? ("You are voice " + n + ".") : "Your voice is counted.";
+  if(store.get("umbrae_started") === "1"){ show("play"); $("start").textContent = "DOWNLOAD AGAIN"; }
+}
+$("share").onclick = async () => {
+  const data = {title:"Umbrae", text:"Someone is counting voices. A message is hiding in the dark.", url:location.href};
+  try{ if(navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("share").textContent = "LINK COPIED"; } }catch(e){}
+};
+
+// ---------- STEP 1: enter ----------
+$("enter").onclick = () => { hide("s-enter"); show("s-register"); $("word").focus(); };
+$("have").onclick = () => { show("recover"); $("codein").focus(); };
+async function useCode(c){
+  try{
+    const d = await rpc("get_chapter", {p_code:c});
+    if(d.reason === "code"){ say("This code is not known."); return; }
+    store.set("umbrae_code", c); say(""); showStart(c, +store.get("umbrae_n") || 0, false);
+  }catch(e){ say("The dark did not answer. Try again."); }
+}
+$("codego").onclick = () => { const c = $("codein").value.trim().toUpperCase(); if(!c){ say("Enter your code."); return; } useCode(c); };
+$("codein").addEventListener("keydown", e => { if(e.key === "Enter") $("codego").click(); });
+
+// ---------- STEP 2: register ----------
+$("go").onclick = async () => {
+  const word = $("word").value.trim();
+  if(!word){ say("Say something."); return; }
+  if(!CONFIGURED){ say("Setup missing: add your Supabase URL and key."); return; }
+  $("go").disabled = true; say("");
+  try{
+    const d = await rpc("add_voice", {p_word:word, p_device:device()});
+    myN = d.n;
+    store.set("umbrae_code", d.code); store.set("umbrae_n", String(d.n)); 
+    showStart(d.code, d.n, true); refresh();
+    return;
+  }catch(e){
+    const t = String(e.message);
+    if(/device_limit/.test(t)) say("This device has already given its voice. Use \u201CI already have a code\u201D.");
+    else if(/ip_limit/.test(t)) say("Too many voices have come from this network.");
+    else say("The dark did not answer. Try again.");
+  }
+  $("go").disabled = false;
+};
+$("word").addEventListener("keydown", e => { if(e.key === "Enter") $("go").click(); });
+
+// ---------- STEP 3: start ----------
+$("start").onclick = async () => {
+  const c = myCode(); if(!c) return;
+  $("start").disabled = true; say("");
+  try{
+    const again = store.get("umbrae_url");
+    if(again && isUrl(again)){ $("door").href = again; startDownload(again); }
+    else {
+      const d = await rpc("get_chapter", {p_code:c});
+      if(d.reason === "code"){ forget(); location.reload(); return; }
+      if(d.ok && isUrl(d.url)){ store.set("umbrae_url", d.url); $("door").href = d.url; startDownload(d.url); }
+      else { say("The first signal is not ready yet."); $("start").disabled = false; return; }
+    }
+    show("play"); store.set("umbrae_started","1"); $("start").textContent = "DOWNLOAD AGAIN";
+  }catch(e){ say("The dark did not answer. Try again."); }
+  $("start").disabled = false;
+};
+
+// ---------- answers: correct answer starts the next download ----------
+async function sayIt(){
+  const v = $("gans").value.trim(); if(!v) return;
+  $("ggo").disabled = true; say("");
+  try{
+    const d = await rpc("check_answer", {p_answer:v, p_device:device(), p_code:myCode()});
+    if(d.ok && isUrl(d.next)){
+      $("gans").value = ""; setSig(d.level ? d.level + 1 : sig + 1);
+      store.set("umbrae_url", d.next); $("door").href = d.next; $("dl").href = d.next; show("dl");
+      say("The next signal is coming."); startDownload(d.next);
+    }
+    else if(d.ok) say("Correct. The next signal is not ready yet.");
+    else if(d.reason === "slow") say("Too many tries. Come back later.");
+    else if(d.reason === "code"){ forget(); location.reload(); }
+    else say("Not yet.");
+  }catch(e){ say("The dark did not answer. Try again."); }
+  $("ggo").disabled = false;
+}
+$("ggo").onclick = sayIt;
+$("gans").addEventListener("keydown", e => { if(e.key === "Enter") sayIt(); });
+
+// ---------- start-up ----------
+const saved = myCode();
+if(saved) showStart(saved, myN, false);
+setTimeout(refresh, reduce ? 0 : 2600);
+setInterval(() => { if(!document.hidden) refresh(); }, 30000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) refresh(); });
+if(saved && CONFIGURED){   // forget a saved code the server no longer knows (e.g. voices were deleted)
+  rpc("get_chapter", {p_code:saved}).then(d => { if(d && d.reason === "code"){ forget(); location.reload(); } }).catch(()=>{});
+}
+
+// ---------- faint starfield ----------
+(function(){
+  const c = $("stars"), x = c.getContext("2d"); let S = [];
+  function size(){ c.width = innerWidth; c.height = innerHeight;
+    S = Array.from({length:Math.round(innerWidth*innerHeight/9000)}, () => ({x:Math.random()*c.width, y:Math.random()*c.height, r:Math.random()*1.1+.2, p:Math.random()*6.28, s:Math.random()*.6+.2})); }
+  function draw(t){ x.clearRect(0,0,c.width,c.height);
+    for(const s of S){ const a = .12 + .2*(reduce ? .5 : (Math.sin(t/1000*s.s+s.p)+1)/2); x.fillStyle = "rgba(210,205,195,"+a+")"; x.beginPath(); x.arc(s.x,s.y,s.r,0,6.28); x.fill(); }
+    if(!reduce) requestAnimationFrame(draw); }
+  size(); addEventListener("resize", size); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
