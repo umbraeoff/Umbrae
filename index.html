@@ -85,6 +85,13 @@ button:disabled{opacity:.35;cursor:default}
     </div>
   </div>
 
+  <!-- STEP 1b: THE WORD FROM THE TWEET -->
+  <div class="panel hidden" id="s-pass">
+    <p>Say the word you found.</p>
+    <input id="pass" maxlength="80" autocomplete="off" spellcheck="false" aria-label="The word you found">
+    <button id="passgo" type="button">OPEN</button>
+  </div>
+
   <!-- STEP 2: REGISTER -->
   <div class="panel hidden" id="s-register">
     <p>Give the dark one word.</p>
@@ -114,14 +121,14 @@ button:disabled{opacity:.35;cursor:default}
   <p class="hint">Light is not enough.</p>
 </main>
 
+<script src="config.js"></script>
 <script>
-// ===== CONFIGURE =====
-const SUPABASE_URL = "https://mnedlyfnkyzzqnwhdxnr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_5JAvfP6PiEiaL6STjXO3rA_mUFxnJ24";
-// =====================
+// Values come from config.js
+const SUPABASE_URL = (window.UMBRAE && window.UMBRAE.url) || "";
+const SUPABASE_KEY = (window.UMBRAE && window.UMBRAE.key) || "";
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const CONFIGURED = !(SUPABASE_URL.includes("YOUR-PROJECT") || SUPABASE_KEY.includes("YOUR-ANON"));
+const CONFIGURED = !!(SUPABASE_URL && SUPABASE_KEY) && !SUPABASE_KEY.includes("PASTE-YOUR");
 const H = {apikey:SUPABASE_KEY, "Content-Type":"application/json"};
 if (SUPABASE_KEY.startsWith("eyJ")) H.Authorization = "Bearer " + SUPABASE_KEY;   // legacy keys only
 
@@ -195,7 +202,26 @@ $("share").onclick = async () => {
 };
 
 // ---------- STEP 1: enter ----------
-$("enter").onclick = () => { hide("s-enter"); show("s-register"); $("word").focus(); };
+const getPass = () => { try{ return sessionStorage.getItem("umbrae_pass") || ""; }catch(e){ return ""; } };
+$("enter").onclick = () => {
+  hide("s-enter");
+  if(getPass()){ show("s-register"); $("word").focus(); } else { show("s-pass"); $("pass").focus(); }
+};
+async function openPass(){
+  const v = $("pass").value.trim(); if(!v) return;
+  if(!CONFIGURED){ say("Setup missing: check config.js."); return; }
+  $("passgo").disabled = true; say("");
+  try{
+    const d = await rpc("check_entry", {p_pass:v, p_device:device()});
+    if(d.ok){ try{ sessionStorage.setItem("umbrae_pass", v); }catch(e){} hide("s-pass"); show("s-register"); $("word").focus(); }
+    else if(d.reason === "slow") say("Too many tries. Come back later.");
+    else if(d.reason === "notset") say("The door is not ready yet.");
+    else say("Not that word.");
+  }catch(e){ say("The dark did not answer. Try again."); }
+  $("passgo").disabled = false;
+}
+$("passgo").onclick = openPass;
+$("pass").addEventListener("keydown", e => { if(e.key === "Enter") openPass(); });
 $("have").onclick = () => { show("recover"); $("codein").focus(); };
 async function useCode(c){
   try{
@@ -214,7 +240,12 @@ $("go").onclick = async () => {
   if(!CONFIGURED){ say("Setup missing: add your Supabase URL and key."); return; }
   $("go").disabled = true; say("");
   try{
-    const d = await rpc("add_voice", {p_word:word, p_device:device()});
+    const d = await rpc("add_voice", {p_word:word, p_device:device(), p_pass:getPass()});
+    if(d.error){
+      if(d.error === "slow") say("Too many tries. Come back later.");
+      else { try{ sessionStorage.removeItem("umbrae_pass"); }catch(e){} hide("s-register"); show("s-pass"); say("The word was not right. Say it again."); }
+      $("go").disabled = false; return;
+    }
     myN = d.n;
     store.set("umbrae_code", d.code); store.set("umbrae_n", String(d.n)); 
     showStart(d.code, d.n, true); refresh();
